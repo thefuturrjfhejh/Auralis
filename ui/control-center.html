@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auralis Control Center</title>
+    <link rel="stylesheet" href="./control-center.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="ambient ambient-three"></div>
+
+    <main class="page">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Auralis Studio</p>
+          <h1>Control Center</h1>
+          <p class="sub">
+            Premium dictation tuning for hotkeys, language steering, API access, and fast paste workflows.
+          </p>
+          <div class="hero-chips">
+            <span class="hero-chip">Gemini 3.1 Flash-Lite</span>
+            <span class="hero-chip">Private API key entry</span>
+            <span class="hero-chip">Quick mode autopaste</span>
+          </div>
+        </div>
+
+        <aside class="hero-preview">
+          <div class="preview-card">
+            <p class="preview-label">Live Surface</p>
+            <div class="preview-screen">
+              <div class="preview-badges">
+                <span class="preview-badge">Smaller island</span>
+                <span class="preview-badge preview-badge-soft">Smoother motion</span>
+              </div>
+              <div class="preview-island">
+                <span class="preview-dot"></span>
+                <div class="preview-copy">
+                  <strong>Ready to dictate</strong>
+                  <span>Sharper capture, cleaner language switching, faster paste.</span>
+                </div>
+              </div>
+              <button id="openIslandBtn" class="btn btn-primary" type="button">Open Island</button>
+            </div>
+          </div>
+        </aside>
+      </header>
+
+      <section class="grid">
+        <article class="card card-hotkeys">
+          <div class="section-top">
+            <div>
+              <p class="section-kicker">Capture</p>
+              <h2>Hotkeys</h2>
+            </div>
+            <span class="section-chip">Hands-free</span>
+          </div>
+          <p class="muted">Both dictation and quick mode shortcuts are editable and tuned for one-hand use.</p>
+
+          <div class="field">
+            <label>Dictation Shortcut</label>
+            <div class="shortcut-row">
+              <span id="hotkeyPreview" class="hotkey-pill"></span>
+              <button id="captureHotkeyBtn" class="btn btn-soft" type="button">Capture</button>
+              <button id="saveHotkeyBtn" class="btn btn-soft" type="button" disabled>Save</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Quick Mode Shortcut</label>
+            <div class="shortcut-row">
+              <span id="quickHotkeyPreview" class="hotkey-pill"></span>
+              <button id="captureQuickHotkeyBtn" class="btn btn-soft" type="button">Capture</button>
+              <button id="saveQuickHotkeyBtn" class="btn btn-soft" type="button" disabled>Save</button>
+            </div>
+          </div>
+
+          <div class="note-panel">
+            <p class="note-title">Quick mode</p>
+            <p class="hint">
+              Hold shortcut to record, release to stop, transcribe, and auto-paste into the previous app.
+            </p>
+          </div>
+
+          <div class="caption-row">
+            <span>Control Center shortcut</span>
+            <span id="controlCenterHotkey" class="mono"></span>
+          </div>
+        </article>
+
+        <article class="card card-behavior">
+          <div class="section-top">
+            <div>
+              <p class="section-kicker">Behavior</p>
+              <h2>Dictation Flow</h2>
+            </div>
+            <span class="section-chip">Local-first</span>
+          </div>
+
+          <div class="field">
+            <label class="switch-row" for="autoPasteToggle">
+              <span>Auto paste after processing</span>
+              <input id="autoPasteToggle" type="checkbox" />
+            </label>
+          </div>
+
+          <div class="field">
+            <label class="switch-row" for="polishToggle">
+              <span>Polish grammar and punctuation</span>
+              <input id="polishToggle" type="checkbox" />
+            </label>
+          </div>
+
+          <div class="field">
+            <label for="languageSelect">Output Language</label>
+            <select id="languageSelect"></select>
+          </div>
+
+          <div class="field">
+            <label for="modelText">Model</label>
+            <input id="modelText" type="text" readonly />
+          </div>
+
+          <div class="field">
+            <label for="apiKeyInput">Gemini API Key</label>
+            <input
+              id="apiKeyInput"
+              type="password"
+              placeholder="Paste your Gemini API key"
+              autocomplete="off"
+            />
+            <div class="inline-actions">
+              <button id="saveApiKeyBtn" class="btn btn-soft" type="button">Save API Key</button>
+              <button id="clearApiKeyBtn" class="btn btn-soft" type="button">Clear Saved Key</button>
+            </div>
+            <p class="hint">
+              Saved locally on this machine in app settings. The key is never shown back in the UI.
+            </p>
+          </div>
+
+          <div class="field">
+            <label for="extraInstructions">Extra Strict Instructions</label>
+            <textarea
+              id="extraInstructions"
+              rows="5"
+              placeholder="Example: ALWAYS USE ALL CAPS. INCLUDE A SAD EMOJI."
+            ></textarea>
+            <button id="saveExtraInstructionsBtn" class="btn btn-soft btn-wide" type="button">
+              Save Instructions
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <section class="card card-wide card-health">
+        <div class="section-top section-top-tight">
+          <div>
+            <p class="section-kicker">Diagnostics</p>
+            <h2>System Health</h2>
+          </div>
+          <button id="testApiBtn" class="btn btn-soft" type="button">Test API</button>
+        </div>
+        <p class="muted">
+          Live runtime status for shortcuts, microphone, quick mode, API access, and paste delivery.
+        </p>
+
+        <div class="health-grid">
+          <article class="health-item" data-tone="violet">
+            <h3>Shortcut Runtime</h3>
+            <p id="healthLongShortcut" class="health-line mono"></p>
+            <p id="healthQuickShortcut" class="health-line mono"></p>
+            <p id="healthControlShortcut" class="health-line mono"></p>
+            <p id="healthLanguageShortcuts" class="health-line"></p>
+          </article>
+
+          <article class="health-item" data-tone="pink">
+            <h3>Quick Engine</h3>
+            <p id="healthQuickState" class="health-line"></p>
+            <p id="healthQuickDetail" class="health-line"></p>
+          </article>
+
+          <article class="health-item" data-tone="blue">
+            <h3>Microphone</h3>
+            <p id="healthMicState" class="health-line"></p>
+            <p id="healthMicDetail" class="health-line"></p>
+          </article>
+
+          <article class="health-item" data-tone="orange">
+            <h3>API</h3>
+            <p id="healthApiState" class="health-line"></p>
+            <p id="healthApiDetail" class="health-line"></p>
+          </article>
+
+          <article class="health-item" data-tone="mint">
+            <h3>Paste Path</h3>
+            <p id="healthPasteState" class="health-line"></p>
+            <p id="healthPasteDetail" class="health-line"></p>
+          </article>
+        </div>
+
+        <div id="healthWarnings" class="health-warnings"></div>
+      </section>
+
+      <section class="card card-wide card-shortcuts">
+        <div class="section-top section-top-tight">
+          <div>
+            <p class="section-kicker">Language Memory</p>
+            <h2>Language Shortcuts</h2>
+          </div>
+          <span class="section-chip">10 slots</span>
+        </div>
+        <p class="muted">
+          Set custom accelerators like <span class="mono">CommandOrControl+Alt+A</span> to instantly steer output
+          language.
+        </p>
+        <div id="languageShortcutRows" class="shortcut-list"></div>
+        <div class="shortcut-actions">
+          <button id="saveLanguageShortcutsBtn" class="btn btn-primary" type="button">
+            Save Language Shortcuts
+          </button>
+        </div>
+      </section>
+
+      <footer class="footer-bar">
+        <p id="statusLine" class="status-line">Ready.</p>
+      </footer>
+    </main>
+    <script src="./control-center.js"></script>
+  </body>
+</html>

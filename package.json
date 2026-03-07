@@ -1,0 +1,76 @@
+{
+  "name": "auralis-dictate",
+  "version": "0.1.0",
+  "description": "Premium desktop dictation app using Gemini 3.1 Flash-Lite audio-to-text.",
+  "main": "electron/main.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node scripts/start-electron.js",
+    "dev": "node scripts/start-electron.js",
+    "pack": "electron-builder --dir",
+    "dist": "npm run dist:nsis && npm run dist:portable",
+    "dist:nsis": "electron-builder --win nsis",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "keywords": [
+    "electron",
+    "dictation",
+    "gemini",
+    "speech-to-text"
+  ],
+  "author": "MAHEE MONJUR",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "electron": "^33.3.1",
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "com.auralis.dictate",
+    "productName": "Auralis",
+    "directories": {
+      "buildResources": "packaging",
+      "output": "release"
+    },
+    "asar": true,
+    "files": [
+      "electron/**/*",
+      "ui/**/*",
+      "assets/**/*",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "icon": "assets/app-icon.ico",
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "include": "installer.nsh",
+      "installerIcon": "assets/app-icon.ico",
+      "uninstallerIcon": "assets/app-icon.ico",
+      "installerHeaderIcon": "assets/app-icon.ico",
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Auralis"
+    }
+  }
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auralis Island</title>
+    <link rel="stylesheet" href="./overlay.css" />
+  </head>
+  <body>
+    <main class="dock" id="dock">
+      <section class="island">
+        <button id="languageToggle" class="icon-btn icon-arrow" title="Output language" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"/>
+          </svg>
+        </button>
+
+        <section class="core">
+          <div class="status-row">
+            <div class="status-group">
+              <span id="statusDot" class="status-dot idle"></span>
+              <span id="statusText" class="status-text">Ready</span>
+              <span class="mode-pill">Auralis</span>
+            </div>
+            <span id="hotkeyBadge" class="hotkey-badge"></span>
+          </div>
+          <div id="waveform" class="waveform" aria-hidden="true"></div>
+          <p id="feedbackLine" class="feedback-line">Press hotkey to start dictation.</p>
+        </section>
+
+        <section class="actions">
+          <button id="recordBtn" class="icon-btn record-btn" title="Start / Stop recording" type="button">
+            <span class="record-ring"></span>
+            <span id="recordLabel" class="record-label">Rec</span>
+          </button>
+          <button
+            id="processBtn"
+            class="icon-btn action-btn action-btn-process"
+            title="Process transcript"
+            type="button"
+            disabled
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3zm6.5 11.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1zM5.5 14l1.2 2.8L9.5 18l-2.8 1.2L5.5 22l-1.2-2.8L1.5 18l2.8-1.2L5.5 14z" fill="currentColor"/>
+            </svg>
+          </button>
+          <button
+            id="pasteBtn"
+            class="icon-btn action-btn action-btn-paste"
+            title="Paste transcript"
+            type="button"
+            disabled
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 4v10m0 0l4-4m-4 4l-4-4M6 18h12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"/>
+            </svg>
+          </button>
+          <button
+            id="settingsBtn"
+            class="icon-btn action-btn action-btn-settings"
+            title="Open Control Center"
+            type="button"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 7h14M8 12h8M10 17h4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.9"/>
+            </svg>
+          </button>
+          <button id="closeBtn" class="icon-btn action-btn action-btn-close" title="Close" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.9"/>
+            </svg>
+          </button>
+        </section>
+      </section>
+
+      <section id="languagePanel" class="language-panel">
+        <div class="language-head">
+          <div class="language-head-copy">
+            <span class="panel-eyebrow">Language</span>
+            <span>Output Language</span>
+          </div>
+          <span id="selectedLanguage" class="selected-language">Auto (No translation)</span>
+        </div>
+        <input id="languageSearch" class="language-search" type="text" placeholder="Search language..." />
+        <div id="languageList" class="language-list"></div>
+      </section>
+    </main>
+    <script src="./overlay.js"></script>
+  </body>
+</html>
