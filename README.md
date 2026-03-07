@@ -6,10 +6,11 @@ A premium Windows desktop dictation app built with Electron. Auralis records you
 
 ## Download
 
-- Recommended Windows installer: [Auralis Setup 0.1.0.exe](https://github.com/thefuturrjfhejh/Auralis/releases/download/v0.1.0/Auralis%20Setup%200.1.0.exe)
-- Portable build: [Auralis 0.1.0.exe](https://github.com/thefuturrjfhejh/Auralis/releases/download/v0.1.0/Auralis%200.1.0.exe)
+- Recommended Windows installer: [Auralis Setup 0.1.0.exe]
+https://github.com/thefuturrjfhejh/Auralis/releases/download/v0.1.0/Auralis.Setup.0.1.0.exe
 
-Most users should download the installer first.
+
+Users should download the installer.
 
 ## Features
 
