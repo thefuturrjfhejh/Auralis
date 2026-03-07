@@ -4,6 +4,13 @@
 
 A premium Windows desktop dictation app built with Electron. Auralis records your voice, sends the audio to the latest and lightest Gemini model for transcription, and can paste the result directly into the app you were using. (Make sure the text box is selected)
 
+## Download
+
+- Recommended Windows installer: [Auralis Setup 0.1.0.exe](https://github.com/thefuturrjfhejh/Auralis/releases/download/v0.1.0/Auralis%20Setup%200.1.0.exe)
+- Portable build: [Auralis 0.1.0.exe](https://github.com/thefuturrjfhejh/Auralis/releases/download/v0.1.0/Auralis%200.1.0.exe)
+
+Most users should download the installer first.
+
 ## Features
 
 - Floating dictation island with quick record and processing states
@@ -25,8 +32,8 @@ A premium Windows desktop dictation app built with Electron. Auralis records you
 
 ## How To Use
 
-1. Download and run the latest Windows installer for Auralis.
-2. Open Auralis after installation(It should appear on your Homescreen).
+1. Download and run [Auralis Setup 0.1.0.exe](https://github.com/thefuturrjfhejh/Auralis/releases/download/v0.1.0/Auralis%20Setup%200.1.0.exe).
+2. Open Auralis after installation. It should appear on your desktop/home screen.
 3. Get your Gemini API key from [Google AI Studio](https://aistudio.google.com/).
 CLICK ON GET API KEY: <img width="956" height="788" alt="image" src="https://github.com/user-attachments/assets/b1d5f92c-55f1-43cd-aadf-b2043edc19c8" />
 THEN USE YOUR EXISTING API KEY OR CREATE A FREE API KEY: <img width="1891" height="621" alt="image" src="https://github.com/user-attachments/assets/0999c102-7a14-4c00-b64a-502979a87570" />
@@ -44,7 +51,13 @@ Important:
 
 ## Installation
 
-If you are using Auralis as an end user, install it from the Windows installer provided with the project release.
+End users should install Auralis using the Windows installer:
+
+- [Auralis Setup 0.1.0.exe](https://github.com/thefuturrjfhejh/Auralis/releases/download/v0.1.0/Auralis%20Setup%200.1.0.exe)
+
+Alternative:
+
+- [Auralis 0.1.0.exe](https://github.com/thefuturrjfhejh/Auralis/releases/download/v0.1.0/Auralis%200.1.0.exe) for a portable single-file build
 
 ## Development Setup
 
